@@ -1,0 +1,20 @@
+{
+  "manifest_version": 3,
+  "name": "Streamlabs Live Engagement Bot",
+  "version": "1.0.0",
+  "description": "Browser-side StreamElements chat engagement and activity push bot.",
+  "permissions": ["storage", "notifications"],
+  "host_permissions": [
+    "https://api.streamelements.com/*",
+    "wss://astro.streamelements.com/*"
+  ],
+  "background": {
+    "service_worker": "background.js",
+    "type": "module"
+  },
+  "action": {
+    "default_title": "Streamlabs Live Engagement Bot",
+    "default_popup": "popup.html"
+  },
+  "icons": {}
+}

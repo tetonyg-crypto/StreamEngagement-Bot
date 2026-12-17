@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Live Engagement Bot</title>
+  <style>
+    :root { color-scheme: dark; font-family: -apple-system, BlinkMacSystemFont, sans-serif; }
+    body { width: 360px; margin: 0; padding: 16px; background: #111820; color: #edf2f4; }
+    h1 { font-size: 17px; margin: 0 0 12px; }
+    label { display: block; margin: 10px 0 4px; font-size: 12px; color: #aab6bd; }
+    input, textarea { width: 100%; box-sizing: border-box; padding: 8px; border: 1px solid #40515c; border-radius: 5px; background: #1a252e; color: #fff; }
+    textarea { min-height: 50px; resize: vertical; }
+    .row { display: flex; gap: 8px; margin-top: 12px; }
+    button { flex: 1; border: 0; border-radius: 5px; padding: 9px; cursor: pointer; background: #159a92; color: #fff; font-weight: 600; }
+    button.secondary { background: #34434d; }
+    .checks { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; margin-top: 12px; font-size: 12px; }
+    .checks label { margin: 0; color: #edf2f4; }
+    .checks input { width: auto; }
+    #status { margin: 10px 0; padding: 8px; border-radius: 5px; background: #1a252e; font-size: 12px; }
+    #logs { max-height: 145px; overflow: auto; white-space: pre-wrap; font-size: 11px; color: #b9c4c9; }
+  </style>
+</head>
+<body>
+  <h1>Streamlabs Live Engagement Bot</h1>
+  <div id="status">Loading…</div>
+  <label for="channel">StreamElements channel name</label>
+  <input id="channel" autocomplete="off" placeholder="your-channel">
+  <label for="jwt">StreamElements JWT</label>
+  <input id="jwt" type="password" autocomplete="off" placeholder="Paste locally; never commit it">
+  <label for="url">Secondary stream or playlist URL</label>
+  <input id="url" type="url" placeholder="https://example.com/next">
+  <label for="keywords">Chat keywords, comma-separated</label>
+  <input id="keywords" value="#ask, @me">
+  <label for="activities">Activity push types</label>
+  <input id="activities" value="follow, raid, host, subscription, tip, cheer">
+  <div class="checks">
+    <label><input id="dryRun" type="checkbox"> Dry run</label>
+    <label><input id="streamAsk" type="checkbox"> StreamAsk</label>
+    <label><input id="chatMonitor" type="checkbox"> ChatMonitor</label>
+    <label><input id="viewPusher" type="checkbox"> Activity push</label>
+    <label><input id="autoConnect" type="checkbox"> Auto-connect</label>
+  </div>
+  <div class="row">
+    <button id="save">Save</button>
+    <button id="connect">Connect</button>
+    <button id="disconnect" class="secondary">Stop</button>
+  </div>
+  <div class="row"><button id="test" class="secondary">Send test</button></div>
+  <label>Activity log</label>
+  <div id="logs"></div>
+  <script src="popup.js"></script>
+</body>
+</html>

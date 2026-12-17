@@ -1,11 +1,11 @@
 {
-  "name": "streamengagement-bot",
+  "name": "streamlabs-live-engagement-bot",
   "version": "1.0.0",
   "private": false,
-  "description": "Browser-side StreamElements engagement adapter with opt-in extension events.",
-  "main": "index.js",
-  "type": "commonjs",
-  "scripts": { "check": "node --check index.js" },
-  "engines": { "node": ">=18" },
+  "description": "Manifest V3 Chrome extension for StreamElements chat engagement.",
+  "scripts": {
+    "check": "node --check background.js && node --check popup.js",
+    "package": "rm -f streamlabs-live-engagement-bot.zip && zip -r streamlabs-live-engagement-bot.zip manifest.json background.js popup.html popup.js README.md"
+  },
   "license": "MIT"
 }
